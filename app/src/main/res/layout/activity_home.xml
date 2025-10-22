@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#8EC3E6">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/homeWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="ALL SERVICES"
+            android:textColor="#FFFFFF"
+            android:textSize="46dp"
+            android:textStyle="bold"
+            android:fontFamily="@font/righteous_regular" />
+
+
+    </FrameLayout>
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="417dp"
+        android:layout_weight="1"
+        android:alignmentMode="alignMargins"
+        android:columnCount="2"
+        android:rowCount="2"
+        android:rowOrderPreserved="false"
+        android:useDefaultMargins="true">
+
+        <Button
+            android:id="@+id/btnWaterQuality"
+            android:layout_width="0dp"
+            android:layout_height="233dp"
+            android:layout_columnWeight="1"
+            android:background="@drawable/rounded_button_nav"
+            android:drawableTop="@drawable/ic_water"
+            android:padding="16dp"
+            android:text="Water Quality" />
+
+        <Button
+            android:id="@+id/btnWaterUsage"
+            android:layout_width="0dp"
+            android:layout_height="233dp"
+            android:layout_columnWeight="1"
+            android:background="@drawable/rounded_button_nav"
+            android:drawableTop="@drawable/ic_bar_graph"
+            android:padding="16dp"
+            android:text="Usage Tracker" />
+
+        <Button
+            android:id="@+id/btnMaintenance"
+            android:layout_width="0dp"
+            android:layout_height="233dp"
+            android:layout_row="1"
+            android:layout_column="0"
+            android:layout_columnWeight="1"
+            android:background="@drawable/rounded_button_nav"
+            android:drawableTop="@drawable/ic_wrench"
+            android:padding="16dp"
+            android:text="Maintenance" />
+
+        <Button
+            android:id="@+id/btnReport"
+            android:layout_width="0dp"
+            android:layout_height="233dp"
+            android:layout_row="1"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:background="@drawable/rounded_button_nav"
+            android:drawableTop="@drawable/ic_horn"
+            android:padding="16dp"
+            android:text="Report" />
+
+    </GridLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="77dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/rounded_bottom_nav"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>
