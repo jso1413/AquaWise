@@ -3,27 +3,53 @@ package com.example.baguiowaterservices
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import android.widget.Switch  // <--- ADD THIS IMPORT
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
-// import com.google.android.material.bottomnavigation.BottomNavigationView // Removed unnecessary import
 
 class ProfileActivity : AppCompatActivity() {
-
-    private lateinit var bottomNav: BottomNavigationView // This is still likely unresolved if BottomNavigationView is not imported or used.
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
-        // The rest of your setupProfileItem and setupToggleItem functions rely on this import.
-
-        // ... (rest of the onCreate content)
+        // Set up BottomNavigationView
+        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
+        bottomNavigation.selectedItemId = R.id.nav_chat
+        bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_dashboard -> {
+                    val intent = Intent(this, DashboardActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_home -> {
+                    val intent = Intent(this, HomeActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_settings -> {
+                    val intent = Intent(this, SettingsActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_chat -> {
+                    // Already in ProfileActivity
+                    true
+                }
+                else -> false
+            }
+        }
 
         // Helper function to set up toggle items
         fun setupToggleItem(itemId: Int, iconResId: Int, title: String, initialChecked: Boolean = true, clickAction: () -> Unit) {
@@ -32,13 +58,15 @@ class ProfileActivity : AppCompatActivity() {
             view.findViewById<TextView>(R.id.item_title).text = title
             view.findViewById<Switch>(R.id.item_toggle).isChecked = initialChecked
 
-            // Set action for the whole row/toggle itself
             view.setOnClickListener {
                 view.findViewById<Switch>(R.id.item_toggle).toggle()
                 clickAction()
             }
         }
 
-        // ... (Calls to setupBaseItem and setupToggleItem)
+        // Example usage of setupToggleItem (add your actual items as needed)
+        // setupToggleItem(R.id.item_notifications, R.drawable.ic_notifications, "Notifications") {
+        //     Toast.makeText(this, "Notifications toggled", Toast.LENGTH_SHORT).show()
+        // }
     }
 }

@@ -11,15 +11,15 @@ class DashboardActivity : AppCompatActivity() {
         setContentView(R.layout.activity_dashboard)
 
         // Bottom Navigation setup (redirects to other activities)
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
 
-        // Set the active state for this item (Dashboard is All Services)
+        // FIX: Set the active state to HOME, so the Dashboard screen is visually linked to HOME.
         bottomNav.selectedItemId = R.id.nav_dashboard
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_dashboard -> {
-                    // SWAPPED: Home button now goes to Dashboard (reloads itself)
+                    // ACTION: Home click launches Dashboard (reloads itself, lights up Home)
                     val intent = Intent(this, DashboardActivity::class.java)
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
@@ -27,7 +27,7 @@ class DashboardActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_home -> {
-                    // SWAPPED: All Services button now goes to Home Activity
+                    // ACTION: All Services click launches HomeActivity
                     val intent = Intent(this, HomeActivity::class.java)
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
